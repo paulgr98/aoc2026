@@ -23,11 +23,14 @@ def get_result(buttons: list[str]) -> int:
     while value_pushes:
         value, depth = value_pushes.popleft()
 
-        if depth == 3:
+        if depth == 20:
             continue
 
         for button in buttons:
             new_value = execute_button(button, value)
+
+            if len(str(new_value)) > 4:
+                continue
 
             if new_value not in visited:
                 visited.add(new_value)
